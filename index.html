@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的个人小站</title>
+  <style>
+    :root {
+      --bg: #0f0e17;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #fffffe;
+      --muted: #a7a9be;
+      --accent: #ff6b81;
+      --accent-2: #7f5af0;
+      --glow-1: rgba(127, 90, 240, 0.28);
+      --glow-2: rgba(255, 107, 129, 0.22);
+      --tag-bg: rgba(127, 90, 240, 0.18);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f6f5f9;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(15, 14, 23, 0.08);
+      --text: #181825;
+      --muted: #5c5f77;
+      --accent: #e64553;
+      --accent-2: #7287fd;
+      --glow-1: rgba(114, 135, 253, 0.22);
+      --glow-2: rgba(230, 69, 83, 0.16);
+      --tag-bg: rgba(114, 135, 253, 0.14);
+      --shadow: 0 16px 40px rgba(24, 24, 37, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* 背景氛围光晕 */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 15% 15%, var(--glow-1), transparent 60%),
+        radial-gradient(520px circle at 85% 80%, var(--glow-2), transparent 60%);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    /* 卡片通用样式 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* 头部名片区 */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 2.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(127, 90, 240, 0.35);
+      user-select: none;
+    }
+
+    .hero-info h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .typing {
+      color: var(--muted);
+      font-size: 1rem;
+      min-height: 1.6em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    /* 标题 */
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 网格卡片 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.light .mini-card {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+    }
+
+    .mini-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 链接按钮 */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn:hover {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    /* 互动彩蛋区 */
+    .fun-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .fortune-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .action-btn {
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 整蛊假APP下载卡片（还原经典下载站风格） */
+    .prank-card {
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f0f0f0;
+    }
+
+    .prank-top {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .prank-left {
+      width: 112px;
+      flex-shrink: 0;
+    }
+
+    .app-icon {
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #b81d24 0%, #8f1117 68%, #d7c097 68%, #bfa16d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px 4px;
+      box-shadow: 0 10px 24px rgba(184, 29, 36, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      user-select: none;
+    }
+
+    .app-icon-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .app-icon-score {
+      color: #7c1c1c;
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .rating-bars {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: #9aa0a6;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 7px;
+      background: #2b2d33;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill-good {
+      width: 96.27%;
+      height: 100%;
+      background: #d96b6b;
+    }
+
+    .bar-fill-bad {
+      width: 12%;
+      height: 100%;
+      background: #6c707a;
+    }
+
+    .prank-right {
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .prank-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .prank-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px 14px;
+      font-size: 0.86rem;
+      color: #a9adb8;
+      margin-bottom: 18px;
+    }
+
+    .prank-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .win-btn {
+      background: #1d1f24;
+      border: 1px solid #353842;
+      color: #cfd3dc;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .win-btn:hover {
+      border-color: #3b9eff;
+      background: #252830;
+    }
+
+    .dl-btn {
+      background: linear-gradient(180deg, #1d8ee0 0%, #1271bd 100%);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(20, 126, 209, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
+      max-width: 100%;
+    }
+
+    .dl-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .dl-btn:active {
+      transform: scale(0.98);
+    }
+
+    .dl-btn-main {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .dl-btn-sub {
+      font-size: 0.74rem;
+      opacity: 0.88;
+      display: block;
+    }
+
+    .prank-tabs {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      color: #8f95a3;
+    }
+
+    .prank-tabs span.active {
+      color: #5ea8ff;
+      font-weight: 600;
+    }
+
+    .prank-desc {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #9aa0a6;
+    }
+
+    /* 整蛊弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-mask.show {
+      display: grid;
+    }
+
+    .modal-box {
+      background: #1b1a26;
+      color: #fff;
+      border: 1px solid rgba(255, 107, 129, 0.4);
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: #ff6b81;
+    }
+
+    .modal-box p {
+      font-size: 0.93rem;
+      color: #c5c7d6;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">✦ MY SPACE</div>
+      <button class="theme-btn" id="themeToggle">🌙 切换主题</button>
+    </header>
+
+    <!-- 1. 个人名片（你可以直接修改下面的文字） -->
+    <section class="card hero">
+      <!-- 想换头像可以把里面的 emoji 换成 <img src="avatar.jpg" ...> -->
+      <div class="avatar" title="点我试试" id="avatar">🍸</div>
+      <div class="hero-info">
+        <h1>你好，我是你的昵称</h1>
+        <p class="typing"><span id="typed"></span><span class="cursor"></span></p>
+        <div class="tags">
+          <span class="tag">🎮 Steam 玩家</span>
+          <span class="tag">🛠️ Mod 萌新探索中</span>
+          <span class="tag">✨ 随缘折腾</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 关于我 -->
+    <section class="card">
+      <h2 class="section-title">📝 关于这里</h2>
+      <p style="color: var(--muted);">
+        这是我搭建的第一个个人小站！平时喜欢打打游戏、捣鼓点好玩的新东西，
+        最近正在研究怎么给喜欢的游戏做小 Mod，顺便用这个页面记录一下自己的折腾日常。
+      </p>
+    </section>
+
+    <!-- 3. 最近在折腾什么 -->
+    <section class="card">
+      <h2 class="section-title">🚀 最近在玩 &amp; 在折腾</h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>🍷 酒鬼女神的酒诡</h3>
+          <p>准备从零开始尝试做人生第一个小 Mod，先从改台词和贴图练手！</p>
+        </div>
+        <div class="mini-card">
+          <h3>🌐 个人小站上线</h3>
+          <p>用纯静态网页搭起来的秘密基地，以后准备用来放作品和奇思妙想。</p>
+        </div>
+        <div class="mini-card">
+          <h3>🤖 AI 许愿式折腾</h3>
+          <p>非科班也能玩转代码，边问边做，主打一个开心和正反馈。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 整蛊假 APP 下载专区 -->
+    <section class="card prank-card">
+      <div class="prank-top">
+        <div class="prank-left">
+          <div class="app-icon">
+            <div class="app-icon-emblem">¥</div>
+            <div class="app-icon-score">9.0</div>
+          </div>
+          <div class="rating-bars">
+            <div class="bar-row">
+              <span>👍</span>
+              <div class="bar-track"><div class="bar-fill-good"></div></div>
+              <span>96.27%</span>
+            </div>
+            <div class="bar-row">
+              <span>👎</span>
+              <div class="bar-track"><div class="bar-fill-bad"></div></div>
+              <span>3.73%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prank-right">
+          <div class="prank-title">宇宙银行无限金币版</div>
+          <div class="prank-meta">
+            <div>软件大小：167.6 MB</div>
+            <div>软件类型：国产神作</div>
+            <div>应用平台：Android / Win</div>
+            <div>软件版本：v9.9.9 破解版</div>
+          </div>
+          <div class="prank-btns">
+            <button class="win-btn" type="button" onclick="triggerPrankDownload()">
+              ⊞ Win版下载
+            </button>
+            <button class="dl-btn" type="button" onclick="triggerPrankDownload()">
+              <span style="font-size: 1.7rem;">🖥️</span>
+              <span>
+                <span class="dl-btn-main">电脑版下载</span>
+                <span class="dl-btn-sub">（通过3600助手高速获取资源）</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prank-tabs">
+        <span>软件介绍</span>
+        <span>相关专题</span>
+        <span class="active">常见问题</span>
+        <span>其他版本</span>
+      </div>
+      <p class="prank-desc">
+        基本简介：号称上线即送 999,999,999 金币的神秘内部版本，点击上方蓝色按钮即可极速体验（本功能纯属整蛊娱乐）。
+      </p>
+    </section>
+
+    <!-- 5. 找到我（把 href 里的 # 换成你自己的主页链接） -->
+    <section class="card">
+      <h2 class="section-title">🔗 找到我</h2>
+      <div class="links">
+        <a class="link-btn" href="https://store.steampowered.com/" target="_blank">🎮 Steam</a>
+        <a class="link-btn" href="https://www.bilibili.com/" target="_blank">📺 Bilibili</a>
+        <a class="link-btn" href="https://github.com/" target="_blank">💻 GitHub</a>
+        <a class="link-btn" href="mailto:you@example.com">✉️ 邮箱联系</a>
+      </div>
+    </section>
+
+    <!-- 5. 小彩蛋：随机抽签 -->
+    <section class="card fun-box">
+      <div class="fortune-text" id="fortuneText">
+        🎲 来抽一条今日折腾运势吧～
+      </div>
+      <button class="action-btn" id="fortuneBtn">抽个签 ✨</button>
+    </section>
+
+    <footer>
+      Built for fun · © <span id="year"></span> 你的昵称
+    </footer>
+  </main>
+
+  <!-- 整蛊弹窗（防止手机微信等浏览器拦截文件下载时没反应） -->
+  <div class="modal-mask" id="prankModal" onclick="closePrankModal(event)">
+    <div class="modal-box">
+      <div class="modal-emoji">🤡</div>
+      <h3>哈哈哈哈，你被骗了！</h3>
+      <p>
+        世上哪有什么「无限金币版」啊！<br />
+        你的电脑/手机没有中病毒，只是刚刚下载了一个搞笑小纸条。<br />
+        快老老实实去学习或打游戏吧~
+      </p>
+      <button class="action-btn" type="button" onclick="closePrankModal()">好吧，我承认被骗了</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. 自动更新页脚年份
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 2. 打字机标语（可以随便改成你喜欢的句子）
+    const slogans = [
+      "欢迎来到我的数字秘密基地。",
+      "正在从零探索游戏 Mod 与网页制作中...",
+      "今天也要开开心心打游戏！"
+    ];
+    let sIdx = 0, cIdx = 0, deleting = false;
+    const typedEl = document.getElementById("typed");
+
+    function typeLoop() {
+      const current = slogans[sIdx];
+      typedEl.textContent = current.slice(0, cIdx);
+      if (!deleting && cIdx < current.length) {
+        cIdx++;
+        setTimeout(typeLoop, 90);
+      } else if (deleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(typeLoop, 45);
+      } else {
+        deleting = !deleting;
+        if (!deleting) sIdx = (sIdx + 1) % slogans.length;
+        setTimeout(typeLoop, deleting ? 1500 : 400);
+      }
+    }
+    typeLoop();
+
+    // 3. 日夜主题切换
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      themeBtn.textContent = isLight ? "☀️ 切换深色" : "🌙 切换浅色";
+    });
+
+    // 4. 随机抽签彩蛋
+    const fortunes = [
+      "🍀 大吉：今天改代码一遍过，完全不报错！",
+      "🍷 微醺签：适合打开游戏放松两把，灵感马上就来。",
+      "🛠️ 折腾签：今天特别适合学一个新工具，效率翻倍！",
+      "✨ 摸鱼签：偶尔发呆也是一种充电，记得多喝水。",
+      "🎯 灵感签：想到什么好玩的小点子，快记下来！"
+    ];
+    const fortuneText = document.getElementById("fortuneText");
+    document.getElementById("fortuneBtn").addEventListener("click", () => {
+      const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+      fortuneText.textContent = pick;
+    });
+
+    // 5. 点头像小彩蛋
+    const icons = ["🍸", "🎮", "🚀", "🐱", "✨", "🎧"];
+    let iconIdx = 0;
+    document.getElementById("avatar").addEventListener("click", (e) => {
+      iconIdx = (iconIdx + 1) % icons.length;
+      e.target.textContent = icons[iconIdx];
+    });
+
+    // 6. 整蛊假APP下载逻辑：触发下载一个 txt + 弹出整蛊提示
+    function triggerPrankDownload() {
+      const content = [
+        "========================================",
+        "       哈哈哈哈哈哈，你被骗了！！        ",
+        "========================================",
+        "",
+        "醒醒吧朋友，世上哪有什么「无限金币版」啊！",
+        "放心，这不是病毒，只是一个纯文本小纸条~",
+        "",
+        "🎁 恭喜你喜提：空气金币 × 999,999,999",
+        "📌 温馨提示：快把网址发给下一个倒霉蛋吧！",
+        ""
+      ].join("\r\n");
+
+      try {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "无限金币版_下载成功_打开看惊喜.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) {
+        // 忽略个别内置浏览器不支持下载的情况，下面弹窗保底
+      }
+
+      document.getElementById("prankModal").classList.add("show");
+    }
+
+    function closePrankModal(e) {
+      if (!e || e.target.id === "prankModal") {
+        document.getElementById("prankModal").classList.remove("show");
+      }
+    }
+  </script>
+</body>
+</html>
