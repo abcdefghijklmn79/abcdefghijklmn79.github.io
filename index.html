@@ -3,302 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的个人小站</title>
+  <title>stellaris的避难所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0f0e17;
-      --card: rgba(255, 255, 255, 0.06);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text: #fffffe;
-      --muted: #a7a9be;
-      --accent: #ff6b81;
-      --accent-2: #7f5af0;
-      --glow-1: rgba(127, 90, 240, 0.28);
-      --glow-2: rgba(255, 107, 129, 0.22);
-      --tag-bg: rgba(127, 90, 240, 0.18);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    body.light {
-      --bg: #f6f5f9;
-      --card: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(15, 14, 23, 0.08);
-      --text: #181825;
-      --muted: #5c5f77;
-      --accent: #e64553;
-      --accent-2: #7287fd;
-      --glow-1: rgba(114, 135, 253, 0.22);
-      --glow-2: rgba(230, 69, 83, 0.16);
-      --tag-bg: rgba(114, 135, 253, 0.14);
-      --shadow: 0 16px 40px rgba(24, 24, 37, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-
-    /* 背景氛围光晕 */
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
       background:
-        radial-gradient(600px circle at 15% 15%, var(--glow-1), transparent 60%),
-        radial-gradient(520px circle at 85% 80%, var(--glow-2), transparent 60%);
+        radial-gradient(640px circle at 12% 10%, rgba(14, 165, 233, 0.22), transparent 58%),
+        radial-gradient(560px circle at 88% 85%, rgba(16, 185, 129, 0.12), transparent 60%),
+        linear-gradient(165deg, #061322 0%, #0b243d 100%);
+      color: #eef6ff;
+      line-height: 1.65;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 48px 20px 72px;
-    }
+    .pv-root { min-height: 100vh; padding: 48px 20px 72px; }
+    .pv-container { max-width: 840px; margin: 0 auto; }
 
-    /* 顶部栏 */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 36px;
-    }
-
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .theme-btn {
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      backdrop-filter: blur(12px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    /* 卡片通用样式 */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 28px;
+    .pv-card {
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
       backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    /* 头部名片区 */
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    .pv-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .pv-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 2.3rem;
+      font-size: 2.4rem;
       flex-shrink: 0;
-      box-shadow: 0 10px 25px rgba(127, 90, 240, 0.35);
       user-select: none;
+      background: rgba(14, 165, 233, 0.22);
+      border: 2px solid rgba(14, 165, 233, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease;
     }
+    .pv-avatar:hover { transform: scale(1.06) rotate(-6deg); }
 
-    .hero-info h1 {
-      font-size: 1.9rem;
-      margin-bottom: 6px;
-    }
-
-    .typing {
-      color: var(--muted);
-      font-size: 1rem;
-      min-height: 1.6em;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--accent);
-      margin-left: 3px;
-      vertical-align: -2px;
-      animation: blink 1s infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      font-size: 0.82rem;
+    .pv-hero-info { flex: 1; min-width: 220px; }
+    .pv-hero-info h1 { font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.25; margin-bottom: 6px; font-weight: 800; }
+    .pv-subtitle { font-size: 0.98rem; opacity: 0.8; }
+    .pv-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pv-tag {
+      font-size: 0.8rem;
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--tag-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
+      font-weight: 500;
+      background: rgba(14, 165, 233, 0.15);
+      color: #eef6ff;
+      border: 1px solid rgba(14, 165, 233, 0.28);
     }
 
-    /* 标题 */
-    .section-title {
-      font-size: 1.1rem;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* 网格卡片 */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .mini-card {
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    body.light .mini-card {
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .mini-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-2);
-    }
-
-    .mini-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .mini-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* 链接按钮 */
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .link-btn {
-      text-decoration: none;
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
+    .pv-section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .pv-mini {
+      padding: 16px 18px;
       background: rgba(255, 255, 255, 0.04);
-      font-size: 0.92rem;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      transition: transform 0.2s ease;
     }
+    .pv-mini:hover { transform: translateY(-3px); }
+    .pv-mini h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .pv-mini p { font-size: 0.87rem; opacity: 0.78; line-height: 1.6; }
 
-    .link-btn:hover {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #fff;
-      border-color: transparent;
-      transform: translateY(-2px);
-    }
+    .pv-quote { text-align: center; padding: 30px 24px; }
+    .pv-quote blockquote { font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 700; line-height: 1.55; margin-bottom: 8px; color: #eef6ff; }
+    .pv-quote cite { font-style: normal; font-size: 0.88rem; opacity: 0.72; }
 
-    /* 互动彩蛋区 */
-    .fun-box {
+    /* 娱乐小游戏专区 */
+    .game-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
     }
-
-    .fortune-text {
-      color: var(--muted);
-      font-size: 0.95rem;
-      flex: 1;
-      min-width: 220px;
+    .game-tab {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfe4f7;
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
     }
-
-    .action-btn {
-      border: none;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    .game-tab:hover { background: rgba(14, 165, 233, 0.18); color: #fff; }
+    .game-tab.active {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
       color: #fff;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.32);
+    }
+
+    .game-pane { display: none; }
+    .game-pane.active { display: block; }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(4, 14, 28, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.88rem;
+    }
+    .hud-stats { display: flex; gap: 16px; flex-wrap: wrap; font-family: "JetBrains Mono", "Noto Sans SC", monospace; }
+    .hud-stats strong { color: #38bdf8; }
+
+    .game-btn {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.92rem;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+    .game-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .game-btn:active { transform: scale(0.97); }
+    .game-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6f2ff;
     }
 
-    .action-btn:hover {
-      transform: scale(1.04);
+    /* 游戏 1：绝地空降指令挑战 */
+    .strat-stage {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 16px;
+      background: rgba(3, 12, 24, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-
-    .action-btn:active {
-      transform: scale(0.97);
+    .strat-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #f4c430;
+      margin-bottom: 14px;
+      min-height: 1.6em;
     }
-
-    /* 整蛊假APP下载卡片（还原经典下载站风格） */
-    .prank-card {
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #f0f0f0;
-    }
-
-    .prank-top {
+    .strat-seq {
       display: flex;
-      gap: 22px;
+      justify-content: center;
       flex-wrap: wrap;
-      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 18px;
+      min-height: 48px;
+    }
+    .arrow-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      transition: all 0.12s ease;
+    }
+    .arrow-chip.done {
+      background: #f4c430;
+      border-color: #f4c430;
+      color: #09131f;
+      transform: scale(1.06);
+    }
+    .arrow-chip.err {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .dpad button {
+      height: 46px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s ease, transform 0.1s ease;
+    }
+    .dpad button:hover { background: rgba(14, 165, 233, 0.28); }
+    .dpad button:active { transform: scale(0.93); background: #0ea5e9; }
+    .strat-hint { font-size: 0.8rem; color: #8fb0cc; margin-top: 12px; }
+
+    /* 游戏 2：手速反应测试 */
+    .react-box {
+      min-height: 210px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 165, 233, 0.16);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .react-box:active { transform: scale(0.99); }
+    .react-box.waiting { background: rgba(220, 38, 38, 0.34); border-color: rgba(248, 113, 113, 0.45); }
+    .react-box.ready { background: rgba(16, 185, 129, 0.42); border-color: rgba(52, 211, 153, 0.65); }
+    .react-main { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .react-sub { font-size: 0.9rem; opacity: 0.85; }
+
+    /* 游戏 3：轨道贪吃蛇 */
+    .snake-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    #snakeCanvas {
+      background: #04101f;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      max-width: 100%;
+      display: block;
     }
 
-    .prank-left {
-      width: 112px;
-      flex-shrink: 0;
+    /* 宇宙银行无限金币版整蛊卡片 */
+    .prank-card {
+      background: rgba(10, 20, 34, 0.88);
+      border: 1px solid rgba(140, 206, 255, 0.18);
+      color: #eef4fa;
     }
-
+    .prank-top { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+    .prank-left { width: 112px; flex-shrink: 0; }
     .app-icon {
       width: 108px;
       height: 108px;
@@ -313,7 +274,6 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       user-select: none;
     }
-
     .app-icon-emblem {
       width: 54px;
       height: 54px;
@@ -324,83 +284,29 @@
       font-weight: 900;
       font-size: 1.5rem;
       color: #fff;
-      letter-spacing: -1px;
     }
+    .app-icon-score { color: #7c1c1c; font-weight: 900; font-size: 1.15rem; line-height: 1.2; }
+    .rating-bars { margin-top: 10px; font-size: 0.76rem; color: #9aa8b8; display: flex; flex-direction: column; gap: 5px; }
+    .bar-row { display: flex; align-items: center; gap: 6px; }
+    .bar-track { flex: 1; height: 7px; background: #223247; border-radius: 4px; overflow: hidden; }
+    .bar-fill-good { width: 96.27%; height: 100%; background: #d96b6b; }
+    .bar-fill-bad { width: 12%; height: 100%; background: #64748b; }
 
-    .app-icon-score {
-      color: #7c1c1c;
-      font-weight: 900;
-      font-size: 1.15rem;
-      line-height: 1.2;
-    }
-
-    .rating-bars {
-      margin-top: 10px;
-      font-size: 0.76rem;
-      color: #9aa0a6;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .bar-track {
-      flex: 1;
-      height: 7px;
-      background: #2b2d33;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill-good {
-      width: 96.27%;
-      height: 100%;
-      background: #d96b6b;
-    }
-
-    .bar-fill-bad {
-      width: 12%;
-      height: 100%;
-      background: #6c707a;
-    }
-
-    .prank-right {
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .prank-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
+    .prank-right { flex: 1; min-width: 230px; }
+    .prank-title { font-size: 1.42rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
     .prank-meta {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 6px 14px;
       font-size: 0.86rem;
-      color: #a9adb8;
+      color: #a6b7ca;
       margin-bottom: 18px;
     }
-
-    .prank-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
+    .prank-btns { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
     .win-btn {
-      background: #1d1f24;
-      border: 1px solid #353842;
-      color: #cfd3dc;
+      background: #17283d;
+      border: 1px solid #2d4664;
+      color: #d6e4f2;
       padding: 8px 18px;
       border-radius: 8px;
       font-size: 0.88rem;
@@ -410,12 +316,7 @@
       gap: 8px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-
-    .win-btn:hover {
-      border-color: #3b9eff;
-      background: #252830;
-    }
-
+    .win-btn:hover { border-color: #38bdf8; background: #1e334d; }
     .dl-btn {
       background: linear-gradient(180deg, #1d8ee0 0%, #1271bd 100%);
       border: none;
@@ -431,354 +332,1245 @@
       transition: transform 0.15s ease, filter 0.2s ease;
       max-width: 100%;
     }
-
-    .dl-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
-    }
-
-    .dl-btn:active {
-      transform: scale(0.98);
-    }
-
-    .dl-btn-main {
-      font-size: 1.08rem;
-      font-weight: 700;
-      display: block;
-    }
-
-    .dl-btn-sub {
-      font-size: 0.74rem;
-      opacity: 0.88;
-      display: block;
-    }
-
+    .dl-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .dl-btn:active { transform: scale(0.98); }
+    .dl-btn-main { font-size: 1.06rem; font-weight: 700; display: block; }
+    .dl-btn-sub { font-size: 0.74rem; opacity: 0.88; display: block; }
     .prank-tabs {
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
       margin-top: 22px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(140, 206, 255, 0.12);
       font-size: 0.9rem;
-      color: #8f95a3;
+      color: #8ea1b5;
     }
-
-    .prank-tabs span.active {
-      color: #5ea8ff;
-      font-weight: 600;
-    }
-
-    .prank-desc {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #9aa0a6;
-    }
+    .prank-tabs span.active { color: #38bdf8; font-weight: 600; }
+    .prank-desc { margin-top: 12px; font-size: 0.85rem; color: #9eb0c2; }
 
     /* 整蛊弹窗 */
     .modal-mask {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(2, 10, 22, 0.76);
       backdrop-filter: blur(6px);
       display: none;
       place-items: center;
       z-index: 999;
       padding: 20px;
     }
-
-    .modal-mask.show {
-      display: grid;
-    }
-
+    .modal-mask.show { display: grid; }
     .modal-box {
-      background: #1b1a26;
-      color: #fff;
-      border: 1px solid rgba(255, 107, 129, 0.4);
+      background: #0d1f36;
+      color: #eef6ff;
+      border: 1px solid rgba(244, 196, 48, 0.4);
       border-radius: 20px;
       padding: 28px 24px;
       max-width: 400px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       animation: popIn 0.22s ease;
     }
-
     @keyframes popIn {
       from { transform: scale(0.88); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+    .modal-emoji { font-size: 3rem; margin-bottom: 10px; }
+    .modal-box h3 { font-size: 1.35rem; margin-bottom: 10px; color: #f4c430; }
+    .modal-box p { font-size: 0.93rem; color: #b8cde0; margin-bottom: 20px; line-height: 1.7; }
 
-    .modal-emoji {
-      font-size: 3rem;
-      margin-bottom: 10px;
+    /* 链接与抽签 */
+    .pv-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pv-link-btn {
+      text-decoration: none;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #eef6ff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      transition: transform 0.16s ease, filter 0.16s ease, background 0.18s ease;
     }
+    .pv-link-btn:hover { transform: translateY(-2px); background: rgba(14, 165, 233, 0.22); }
 
-    .modal-box h3 {
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-      color: #ff6b81;
+    .pv-fortune { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .pv-fortune-btn {
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: #0ea5e9;
+      border-radius: 14px;
+      transition: transform 0.14s ease, filter 0.18s ease;
     }
+    .pv-fortune-btn:hover { transform: scale(1.03); filter: brightness(1.08); }
 
-    .modal-box p {
-      font-size: 0.93rem;
-      color: #c5c7d6;
-      margin-bottom: 20px;
-      line-height: 1.7;
+    .pv-footer { text-align: center; font-size: 0.83rem; opacity: 0.65; margin-top: 28px; }
+
+    /* 俄罗斯方块 & 谷歌小恐龙画布 */
+    #tetrisCanvas,
+    #dinoCanvas {
+      background: #04101f;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      max-width: 100%;
+      display: block;
     }
+    #dinoCanvas {
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+    .tetris-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .tetris-controls button {
+      min-width: 54px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tetris-controls button:hover { background: rgba(14, 165, 233, 0.28); }
+    .tetris-controls button:active { transform: scale(0.95); background: #0ea5e9; }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 32px;
+    @media (max-width: 600px) {
+      .pv-root { padding: 28px 14px 56px; }
+      .pv-card { padding: 20px 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-
-  <main class="container">
-    <!-- 顶部栏 -->
-    <header class="topbar">
-      <div class="brand">✦ MY SPACE</div>
-      <button class="theme-btn" id="themeToggle">🌙 切换主题</button>
-    </header>
-
-    <!-- 1. 个人名片（你可以直接修改下面的文字） -->
-    <section class="card hero">
-      <!-- 想换头像可以把里面的 emoji 换成 <img src="avatar.jpg" ...> -->
-      <div class="avatar" title="点我试试" id="avatar">🍸</div>
-      <div class="hero-info">
-        <h1>你好，我是你的昵称</h1>
-        <p class="typing"><span id="typed"></span><span class="cursor"></span></p>
-        <div class="tags">
-          <span class="tag">🎮 Steam 玩家</span>
-          <span class="tag">🛠️ Mod 萌新探索中</span>
-          <span class="tag">✨ 随缘折腾</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 关于我 -->
-    <section class="card">
-      <h2 class="section-title">📝 关于这里</h2>
-      <p style="color: var(--muted);">
-        这是我搭建的第一个个人小站！平时喜欢打打游戏、捣鼓点好玩的新东西，
-        最近正在研究怎么给喜欢的游戏做小 Mod，顺便用这个页面记录一下自己的折腾日常。
-      </p>
-    </section>
-
-    <!-- 3. 最近在折腾什么 -->
-    <section class="card">
-      <h2 class="section-title">🚀 最近在玩 &amp; 在折腾</h2>
-      <div class="grid">
-        <div class="mini-card">
-          <h3>🍷 酒鬼女神的酒诡</h3>
-          <p>准备从零开始尝试做人生第一个小 Mod，先从改台词和贴图练手！</p>
-        </div>
-        <div class="mini-card">
-          <h3>🌐 个人小站上线</h3>
-          <p>用纯静态网页搭起来的秘密基地，以后准备用来放作品和奇思妙想。</p>
-        </div>
-        <div class="mini-card">
-          <h3>🤖 AI 许愿式折腾</h3>
-          <p>非科班也能玩转代码，边问边做，主打一个开心和正反馈。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 整蛊假 APP 下载专区 -->
-    <section class="card prank-card">
-      <div class="prank-top">
-        <div class="prank-left">
-          <div class="app-icon">
-            <div class="app-icon-emblem">¥</div>
-            <div class="app-icon-score">9.0</div>
+  <div class="pv-root">
+    <div class="pv-container">
+      <!-- 1. 头部名片 -->
+      <section class="pv-card pv-hero">
+        <div class="pv-avatar" id="avatar" title="点我切换图标">🌍</div>
+        <div class="pv-hero-info">
+          <h1>你好，stellaris的个人网站</h1>
+          <p class="pv-subtitle">每天都要快快乐乐的呀</p>
+          <div class="pv-tags">
+            <span class="pv-tag">🎮 游戏玩家</span>
+            <span class="pv-tag">🛠️ 折腾爱好者</span>
+            <span class="pv-tag">✨ 看心情更新</span>
           </div>
-          <div class="rating-bars">
-            <div class="bar-row">
-              <span>👍</span>
-              <div class="bar-track"><div class="bar-fill-good"></div></div>
-              <span>96.27%</span>
+        </div>
+      </section>
+
+      <!-- 2. 心情语录 -->
+      <section class="pv-card pv-quote">
+        <blockquote>“世界很大，页面随我心情而变。”</blockquote>
+        <cite>—— 今天的我</cite>
+      </section>
+
+      <!-- 3. 关于这里 -->
+      <section class="pv-card">
+        <h2 class="pv-section-title">📝 关于这里</h2>
+        <p style="opacity:0.82;white-space:pre-line;line-height:1.75;">放点小游戏和抽象小软件</p>
+      </section>
+
+      <!-- 4. 最近感兴趣的事 -->
+      <section class="pv-card">
+        <h2 class="pv-section-title">🚀 最近感兴趣的事</h2>
+        <div class="pv-grid">
+          <div class="pv-mini">
+            <h3>🪖 绝地潜兵 Mod</h3>
+            <p>正在探索装甲贴图与语音包定制</p>
+          </div>
+          <div class="pv-mini">
+            <h3>🎨 自由建站</h3>
+            <p>随时按心情换风格和配色</p>
+          </div>
+          <div class="pv-mini">
+            <h3>🎧 听歌摸鱼</h3>
+            <p>发现好听的音乐就记下来</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 避难所娱乐小游戏专区 -->
+      <section class="pv-card">
+        <h2 class="pv-section-title">🕹️ 避难所娱乐小游戏</h2>
+        <div class="game-tabs">
+          <button class="game-tab active" type="button" onclick="switchGame('stratagem', this)">🪖 绝地空降指令</button>
+          <button class="game-tab" type="button" onclick="switchGame('reaction', this)">⚡ 手速反应测试</button>
+          <button class="game-tab" type="button" onclick="switchGame('snake', this)">🐍 轨道贪吃蛇</button>
+          <button class="game-tab" type="button" onclick="switchGame('tetris', this)">🧱 俄罗斯方块</button>
+          <button class="game-tab" type="button" onclick="switchGame('dino', this)">🦖 谷歌小恐龙</button>
+        </div>
+
+        <!-- 小游戏 1：绝地空降指令挑战 -->
+        <div class="game-pane active" id="pane-stratagem">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <span>倒计时：<strong id="stratTime">30</strong>s</span>
+              <span>得分：<strong id="stratScore">0</strong></span>
+              <span>连击：<strong id="stratCombo">0</strong></span>
             </div>
-            <div class="bar-row">
-              <span>👎</span>
-              <div class="bar-track"><div class="bar-fill-bad"></div></div>
-              <span>3.73%</span>
+            <button class="game-btn" id="stratStartBtn" type="button" onclick="startStratagemGame()">开始挑战</button>
+          </div>
+          <div class="strat-stage">
+            <div class="strat-name" id="stratName">点击「开始挑战」，按方向键或 WASD 呼叫轨道支援！</div>
+            <div class="strat-seq" id="stratSeq"></div>
+            <div class="dpad">
+              <div></div>
+              <button type="button" onclick="handleStratInput('U')">⬆️</button>
+              <div></div>
+              <button type="button" onclick="handleStratInput('L')">⬅️</button>
+              <button type="button" onclick="handleStratInput('D')">⬇️</button>
+              <button type="button" onclick="handleStratInput('R')">➡️</button>
+            </div>
+            <p class="strat-hint">支持电脑方向键 / WASD，也支持手机直接点上方方向按钮</p>
+          </div>
+        </div>
+
+        <!-- 小游戏 2：手速反应测试 -->
+        <div class="game-pane" id="pane-reaction">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <span>上次成绩：<strong id="reactLast">--</strong> ms</span>
+              <span>历史最佳：<strong id="reactBest">--</strong> ms</span>
+            </div>
+            <button class="game-btn secondary" type="button" onclick="resetReaction()">重置记录</button>
+          </div>
+          <div class="react-box" id="reactBox" onclick="handleReactionClick()">
+            <div class="react-main" id="reactMain">⚡ 点击这里开始测试</div>
+            <div class="react-sub" id="reactSub">变红后耐心等待，变绿的瞬间立刻点击！</div>
+          </div>
+        </div>
+
+        <!-- 小游戏 3：轨道贪吃蛇 -->
+        <div class="game-pane" id="pane-snake">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <span>当前得分：<strong id="snakeScore">0</strong></span>
+              <span>最高分：<strong id="snakeBest">0</strong></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="game-btn" id="snakeStartBtn" type="button" onclick="startSnake()">开始 / 重开</button>
+            </div>
+          </div>
+          <div class="snake-wrap">
+            <canvas id="snakeCanvas" width="320" height="320"></canvas>
+            <div class="dpad">
+              <div></div>
+              <button type="button" onclick="setSnakeDir(0, -1)">⬆️</button>
+              <div></div>
+              <button type="button" onclick="setSnakeDir(-1, 0)">⬅️</button>
+              <button type="button" onclick="setSnakeDir(0, 1)">⬇️</button>
+              <button type="button" onclick="setSnakeDir(1, 0)">➡️</button>
+            </div>
+            <p class="strat-hint">电脑用方向键 / WASD 控制方向，吃到金色能量球得分！</p>
+          </div>
+        </div>
+
+        <!-- 小游戏 4：俄罗斯方块 -->
+        <div class="game-pane" id="pane-tetris">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <span>得分：<strong id="tetrisScore">0</strong></span>
+              <span>消行：<strong id="tetrisLines">0</strong></span>
+              <span>最高分：<strong id="tetrisBest">0</strong></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="game-btn" type="button" onclick="startTetris()">开始 / 重开</button>
+              <button class="game-btn secondary" id="tetrisPauseBtn" type="button" onclick="toggleTetrisPause()">暂停</button>
+            </div>
+          </div>
+          <div class="snake-wrap">
+            <canvas id="tetrisCanvas" width="220" height="440"></canvas>
+            <div class="tetris-controls">
+              <button type="button" onclick="tetrisMove(-1)">⬅️</button>
+              <button type="button" onclick="tetrisRotate()">🔄 旋转</button>
+              <button type="button" onclick="tetrisMove(1)">➡️</button>
+              <button type="button" onclick="tetrisSoftDrop()">⬇️</button>
+              <button type="button" onclick="tetrisHardDrop()">⏬ 瞬落</button>
+            </div>
+            <p class="strat-hint">电脑：←/→ 移动，↑ 旋转，↓ 加速，空格键一键瞬落</p>
+          </div>
+        </div>
+
+        <!-- 小游戏 5：谷歌小恐龙 -->
+        <div class="game-pane" id="pane-dino">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <span>当前距离：<strong id="dinoScore">00000</strong></span>
+              <span>最高纪录：<strong id="dinoBest">00000</strong></span>
+            </div>
+            <button class="game-btn" type="button" onclick="startDino()">开始 / 重开</button>
+          </div>
+          <div class="snake-wrap">
+            <canvas id="dinoCanvas" width="560" height="190" onclick="handleDinoAction()"></canvas>
+            <div class="tetris-controls">
+              <button type="button" onclick="handleDinoAction()" style="min-width:140px;">⬆️ 跳跃 / 开始</button>
+            </div>
+            <p class="strat-hint">按空格键 / ↑ / W 或直接点击画面跳跃，躲避仙人掌和翼龙！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 宇宙银行无限金币版（纯弹窗整蛊，不下载 txt） -->
+      <section class="pv-card prank-card">
+        <div class="prank-top">
+          <div class="prank-left">
+            <div class="app-icon">
+              <div class="app-icon-emblem">¥</div>
+              <div class="app-icon-score">9.0</div>
+            </div>
+            <div class="rating-bars">
+              <div class="bar-row">
+                <span>👍</span>
+                <div class="bar-track"><div class="bar-fill-good"></div></div>
+                <span>96.27%</span>
+              </div>
+              <div class="bar-row">
+                <span>👎</span>
+                <div class="bar-track"><div class="bar-fill-bad"></div></div>
+                <span>3.73%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prank-right">
+            <div class="prank-title">宇宙银行无限金币版</div>
+            <div class="prank-meta">
+              <div>软件大小：167.6 MB</div>
+              <div>软件类型：国产神作</div>
+              <div>应用平台：Android / Win</div>
+              <div>软件版本：v9.9.9 破解版</div>
+            </div>
+            <div class="prank-btns">
+              <button class="win-btn" type="button" onclick="openPrankModal()">
+                ⊞ Win版下载
+              </button>
+              <button class="dl-btn" type="button" onclick="openPrankModal()">
+                <span style="font-size: 1.7rem;">🖥️</span>
+                <span>
+                  <span class="dl-btn-main">电脑版下载</span>
+                  <span class="dl-btn-sub">（通过3600助手高速获取资源）</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="prank-right">
-          <div class="prank-title">宇宙银行无限金币版</div>
-          <div class="prank-meta">
-            <div>软件大小：167.6 MB</div>
-            <div>软件类型：国产神作</div>
-            <div>应用平台：Android / Win</div>
-            <div>软件版本：v9.9.9 破解版</div>
-          </div>
-          <div class="prank-btns">
-            <button class="win-btn" type="button" onclick="triggerPrankDownload()">
-              ⊞ Win版下载
-            </button>
-            <button class="dl-btn" type="button" onclick="triggerPrankDownload()">
-              <span style="font-size: 1.7rem;">🖥️</span>
-              <span>
-                <span class="dl-btn-main">电脑版下载</span>
-                <span class="dl-btn-sub">（通过3600助手高速获取资源）</span>
-              </span>
-            </button>
-          </div>
+        <div class="prank-tabs">
+          <span>软件介绍</span>
+          <span>相关专题</span>
+          <span class="active">常见问题</span>
+          <span>其他版本</span>
         </div>
-      </div>
+        <p class="prank-desc">
+          基本简介：号称上线即送 999,999,999 金币的神秘内部版本，点击上方蓝色按钮即可极速体验（本功能纯属整蛊娱乐）。
+        </p>
+      </section>
 
-      <div class="prank-tabs">
-        <span>软件介绍</span>
-        <span>相关专题</span>
-        <span class="active">常见问题</span>
-        <span>其他版本</span>
-      </div>
-      <p class="prank-desc">
-        基本简介：号称上线即送 999,999,999 金币的神秘内部版本，点击上方蓝色按钮即可极速体验（本功能纯属整蛊娱乐）。
-      </p>
-    </section>
+      <!-- 7. 常用传送门 -->
+      <section class="pv-card">
+        <h2 class="pv-section-title">🔗 常用传送门</h2>
+        <div class="pv-links">
+          <a class="pv-link-btn" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">🎮 Steam</a>
+          <a class="pv-link-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">📺 Bilibili</a>
+          <a class="pv-link-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+        </div>
+      </section>
 
-    <!-- 5. 找到我（把 href 里的 # 换成你自己的主页链接） -->
-    <section class="card">
-      <h2 class="section-title">🔗 找到我</h2>
-      <div class="links">
-        <a class="link-btn" href="https://store.steampowered.com/" target="_blank">🎮 Steam</a>
-        <a class="link-btn" href="https://www.bilibili.com/" target="_blank">📺 Bilibili</a>
-        <a class="link-btn" href="https://github.com/" target="_blank">💻 GitHub</a>
-        <a class="link-btn" href="mailto:you@example.com">✉️ 邮箱联系</a>
-      </div>
-    </section>
+      <!-- 8. 今日心情抽签 -->
+      <section class="pv-card pv-fortune">
+        <div>
+          <h2 class="pv-section-title" style="margin-bottom:6px;">🎲 今日心情抽签</h2>
+          <div style="opacity:0.84;font-size:0.95rem;" id="pv-fortune-b5">点击右侧按钮，随机抽一条今日签语～</div>
+        </div>
+        <button class="pv-fortune-btn" type="button" onclick="drawFortune('b5')">抽一条 ✨</button>
+      </section>
 
-    <!-- 5. 小彩蛋：随机抽签 -->
-    <section class="card fun-box">
-      <div class="fortune-text" id="fortuneText">
-        🎲 来抽一条今日折腾运势吧～
-      </div>
-      <button class="action-btn" id="fortuneBtn">抽个签 ✨</button>
-    </section>
+      <!-- 9. Mod 与自制作品扩展区（预留接口，以后加 Mod 或独立小游戏直接填配置即可显示） -->
+      <section class="pv-card" id="worksHubSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <h2 class="pv-section-title" style="margin-bottom:0;">📦 Mod 与自制作品库</h2>
+          <span style="font-size:0.78rem;padding:3px 10px;border-radius:999px;background:rgba(14,165,233,0.14);border:1px solid rgba(14,165,233,0.28);color:#7dd3fc;">🔌 扩展接口已就绪</span>
+        </div>
+        <div class="pv-grid" id="modWorksGrid"></div>
+      </section>
 
-    <footer>
-      Built for fun · © <span id="year"></span> 你的昵称
-    </footer>
-  </main>
+      <footer class="pv-footer">Made with my own style · 2026</footer>
+    </div>
+  </div>
 
-  <!-- 整蛊弹窗（防止手机微信等浏览器拦截文件下载时没反应） -->
+  <!-- 整蛊弹窗（纯弹窗，不下载任何文件） -->
   <div class="modal-mask" id="prankModal" onclick="closePrankModal(event)">
     <div class="modal-box">
       <div class="modal-emoji">🤡</div>
       <h3>哈哈哈哈，你被骗了！</h3>
       <p>
-        世上哪有什么「无限金币版」啊！<br />
-        你的电脑/手机没有中病毒，只是刚刚下载了一个搞笑小纸条。<br />
-        快老老实实去学习或打游戏吧~
+        世上哪有什么「宇宙银行无限金币版」啊！<br />
+        放心，什么文件都没下载，你的设备非常安全。<br />
+        恭喜喜提空气金币 × 999,999,999，快去玩上面的小游戏吧~
       </p>
-      <button class="action-btn" type="button" onclick="closePrankModal()">好吧，我承认被骗了</button>
+      <button class="pv-fortune-btn" type="button" onclick="closePrankModal()">好吧，我承认被骗了</button>
     </div>
   </div>
 
   <script>
-    // 1. 自动更新页脚年份
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // 2. 打字机标语（可以随便改成你喜欢的句子）
-    const slogans = [
-      "欢迎来到我的数字秘密基地。",
-      "正在从零探索游戏 Mod 与网页制作中...",
-      "今天也要开开心心打游戏！"
-    ];
-    let sIdx = 0, cIdx = 0, deleting = false;
-    const typedEl = document.getElementById("typed");
-
-    function typeLoop() {
-      const current = slogans[sIdx];
-      typedEl.textContent = current.slice(0, cIdx);
-      if (!deleting && cIdx < current.length) {
-        cIdx++;
-        setTimeout(typeLoop, 90);
-      } else if (deleting && cIdx > 0) {
-        cIdx--;
-        setTimeout(typeLoop, 45);
-      } else {
-        deleting = !deleting;
-        if (!deleting) sIdx = (sIdx + 1) % slogans.length;
-        setTimeout(typeLoop, deleting ? 1500 : 400);
-      }
-    }
-    typeLoop();
-
-    // 3. 日夜主题切换
-    const themeBtn = document.getElementById("themeToggle");
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      const isLight = document.body.classList.contains("light");
-      themeBtn.textContent = isLight ? "☀️ 切换深色" : "🌙 切换浅色";
-    });
-
-    // 4. 随机抽签彩蛋
-    const fortunes = [
-      "🍀 大吉：今天改代码一遍过，完全不报错！",
-      "🍷 微醺签：适合打开游戏放松两把，灵感马上就来。",
-      "🛠️ 折腾签：今天特别适合学一个新工具，效率翻倍！",
-      "✨ 摸鱼签：偶尔发呆也是一种充电，记得多喝水。",
-      "🎯 灵感签：想到什么好玩的小点子，快记下来！"
-    ];
-    const fortuneText = document.getElementById("fortuneText");
-    document.getElementById("fortuneBtn").addEventListener("click", () => {
-      const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
-      fortuneText.textContent = pick;
-    });
-
-    // 5. 点头像小彩蛋
-    const icons = ["🍸", "🎮", "🚀", "🐱", "✨", "🎧"];
-    let iconIdx = 0;
+    // 点头像彩蛋
+    const avatarIcons = ["🌍", "🪖", "🚀", "🛰️", "🎮", "✨"];
+    let avatarIdx = 0;
     document.getElementById("avatar").addEventListener("click", (e) => {
-      iconIdx = (iconIdx + 1) % icons.length;
-      e.target.textContent = icons[iconIdx];
+      avatarIdx = (avatarIdx + 1) % avatarIcons.length;
+      e.target.textContent = avatarIcons[avatarIdx];
     });
 
-    // 6. 整蛊假APP下载逻辑：触发下载一个 txt + 弹出整蛊提示
-    function triggerPrankDownload() {
-      const content = [
-        "========================================",
-        "       哈哈哈哈哈哈，你被骗了！！        ",
-        "========================================",
-        "",
-        "醒醒吧朋友，世上哪有什么「无限金币版」啊！",
-        "放心，这不是病毒，只是一个纯文本小纸条~",
-        "",
-        "🎁 恭喜你喜提：空气金币 × 999,999,999",
-        "📌 温馨提示：快把网址发给下一个倒霉蛋吧！",
-        ""
-      ].join("\r\n");
+    // 今日心情抽签
+    const FORTUNES = {
+      b5: [
+        "🌟 大吉：今天做什么都顺顺利利！",
+        "🎮 游戏签：适合开一把放松一下。",
+        "💡 灵感签：突然冒出的点子快记下来！",
+        "☕ 悠闲签：慢下来喝口水，享受当下。",
+        "🪖 潜兵签：今日空降精准落地，绝不误伤队友！"
+      ]
+    };
+    function drawFortune(id) {
+      const list = FORTUNES[id] || [];
+      if (!list.length) return;
+      const el = document.getElementById("pv-fortune-" + id);
+      if (el) el.textContent = list[Math.floor(Math.random() * list.length)];
+    }
 
-      try {
-        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "无限金币版_下载成功_打开看惊喜.txt";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (e) {
-        // 忽略个别内置浏览器不支持下载的情况，下面弹窗保底
-      }
-
+    // 宇宙银行整蛊弹窗（仅弹窗，不下载文件）
+    function openPrankModal() {
       document.getElementById("prankModal").classList.add("show");
     }
-
     function closePrankModal(e) {
       if (!e || e.target.id === "prankModal") {
         document.getElementById("prankModal").classList.remove("show");
       }
     }
+
+    // 切换娱乐小游戏标签
+    let activeGame = "stratagem";
+    function switchGame(name, btn) {
+      activeGame = name;
+      document.querySelectorAll(".game-tab").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".game-pane").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("pane-" + name).classList.add("active");
+    }
+
+    /* ================= 游戏 1：绝地空降指令挑战 ================= */
+    const STRATAGEMS = [
+      { name: "🦅 飞鹰 500kg 炸弹", seq: ["U", "R", "D", "D", "D"] },
+      { name: "🪖 增援（Reinforce）", seq: ["U", "D", "R", "L", "U"] },
+      { name: "📦 补给舱（Resupply）", seq: ["D", "D", "U", "R"] },
+      { name: "⚡ 轨道激光炮", seq: ["R", "D", "U", "R", "D"] },
+      { name: "🎯 轨道电磁炮打击", seq: ["R", "U", "D", "D", "R"] },
+      { name: "🔥 飞鹰凝固汽油弹", seq: ["U", "R", "D", "U"] },
+      { name: "🛡️ 护盾生成背包", seq: ["D", "U", "L", "R", "L", "R"] },
+      { name: "💥 轨道 380mm 火力网", seq: ["R", "D", "U", "U", "L", "D", "D"] }
+    ];
+    const ARROW_SYMBOL = { U: "↑", D: "↓", L: "←", R: "→" };
+    let stratRunning = false, stratTimer = null, stratTimeLeft = 30, stratScore = 0, stratCombo = 0;
+    let currentStrat = null, stratIndex = 0;
+
+    function pickNextStratagem() {
+      currentStrat = STRATAGEMS[Math.floor(Math.random() * STRATAGEMS.length)];
+      stratIndex = 0;
+      renderStratagem();
+    }
+
+    function renderStratagem(errIdx = -1) {
+      if (!currentStrat) return;
+      document.getElementById("stratName").textContent = currentStrat.name;
+      document.getElementById("stratSeq").innerHTML = currentStrat.seq
+        .map((dir, i) => {
+          const cls = i < stratIndex ? "done" : i === errIdx ? "err" : "";
+          return `<span class="arrow-chip ${cls}">${ARROW_SYMBOL[dir]}</span>`;
+        })
+        .join("");
+    }
+
+    function startStratagemGame() {
+      clearInterval(stratTimer);
+      stratRunning = true;
+      stratTimeLeft = 30;
+      stratScore = 0;
+      stratCombo = 0;
+      document.getElementById("stratTime").textContent = stratTimeLeft;
+      document.getElementById("stratScore").textContent = stratScore;
+      document.getElementById("stratCombo").textContent = stratCombo;
+      document.getElementById("stratStartBtn").textContent = "重新开始";
+      pickNextStratagem();
+      stratTimer = setInterval(() => {
+        stratTimeLeft--;
+        document.getElementById("stratTime").textContent = stratTimeLeft;
+        if (stratTimeLeft <= 0) {
+          clearInterval(stratTimer);
+          stratRunning = false;
+          const rank = stratScore >= 1200 ? "🏆 超级地球传奇潜兵" : stratScore >= 600 ? "🎖️ 资深轨道呼叫员" : "🪖 新兵继续加油";
+          document.getElementById("stratName").textContent = `时间到！总分 ${stratScore} · ${rank}`;
+        }
+      }, 1000);
+    }
+
+    function handleStratInput(dir) {
+      if (!stratRunning || !currentStrat) return;
+      if (currentStrat.seq[stratIndex] === dir) {
+        stratIndex++;
+        if (stratIndex >= currentStrat.seq.length) {
+          stratCombo++;
+          stratScore += 100 + stratCombo * 15;
+          document.getElementById("stratScore").textContent = stratScore;
+          document.getElementById("stratCombo").textContent = stratCombo;
+          pickNextStratagem();
+        } else {
+          renderStratagem();
+        }
+      } else {
+        const failedAt = stratIndex;
+        stratCombo = 0;
+        stratIndex = 0;
+        document.getElementById("stratCombo").textContent = 0;
+        renderStratagem(failedAt);
+        setTimeout(() => { if (stratRunning) renderStratagem(); }, 180);
+      }
+    }
+
+    /* ================= 游戏 2：手速反应测试 ================= */
+    let reactState = "idle"; // idle | waiting | ready
+    let reactTimeout = null, reactStartTime = 0, reactBest = null;
+
+    function handleReactionClick() {
+      const box = document.getElementById("reactBox");
+      const main = document.getElementById("reactMain");
+      const sub = document.getElementById("reactSub");
+
+      if (reactState === "idle") {
+        reactState = "waiting";
+        box.className = "react-box waiting";
+        main.textContent = "🔴 稳住，等待变绿...";
+        sub.textContent = "千万别提前点哦！";
+        const delay = 1400 + Math.random() * 2600;
+        reactTimeout = setTimeout(() => {
+          reactState = "ready";
+          reactStartTime = performance.now();
+          box.className = "react-box ready";
+          main.textContent = "🟢 就是现在！快点！";
+          sub.textContent = "点击测试你的极限反应";
+        }, delay);
+      } else if (reactState === "waiting") {
+        clearTimeout(reactTimeout);
+        reactState = "idle";
+        box.className = "react-box";
+        main.textContent = "😅 抢跑啦！太心急了";
+        sub.textContent = "点击这里重新开始测试";
+      } else if (reactState === "ready") {
+        const ms = Math.round(performance.now() - reactStartTime);
+        reactState = "idle";
+        box.className = "react-box";
+        document.getElementById("reactLast").textContent = ms;
+        if (reactBest === null || ms < reactBest) {
+          reactBest = ms;
+          document.getElementById("reactBest").textContent = reactBest;
+        }
+        const comment = ms < 200 ? "⚡ 职业电竞级反应！" : ms < 280 ? "🎯 绝地老兵级手速！" : ms < 360 ? "👍 反应挺不错！" : "🐢 刚刚睡醒？再试一次！";
+        main.textContent = `${ms} ms · ${comment}`;
+        sub.textContent = "点击这里再来一局";
+      }
+    }
+
+    function resetReaction() {
+      clearTimeout(reactTimeout);
+      reactState = "idle";
+      reactBest = null;
+      document.getElementById("reactLast").textContent = "--";
+      document.getElementById("reactBest").textContent = "--";
+      document.getElementById("reactBox").className = "react-box";
+      document.getElementById("reactMain").textContent = "⚡ 点击这里开始测试";
+      document.getElementById("reactSub").textContent = "变红后耐心等待，变绿的瞬间立刻点击！";
+    }
+
+    /* ================= 游戏 3：轨道贪吃蛇 ================= */
+    const snakeCanvas = document.getElementById("snakeCanvas");
+    const sCtx = snakeCanvas.getContext("2d");
+    const GRID = 16;
+    const CELL = snakeCanvas.width / GRID;
+    let snake = [], snakeDir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 }, food = { x: 10, y: 8 };
+    let snakeLoop = null, snakeScore = 0, snakeBest = 0, snakeAlive = false;
+
+    function spawnFood() {
+      while (true) {
+        const fx = Math.floor(Math.random() * GRID);
+        const fy = Math.floor(Math.random() * GRID);
+        if (!snake.some((s) => s.x === fx && s.y === fy)) {
+          food = { x: fx, y: fy };
+          break;
+        }
+      }
+    }
+
+    function drawSnake(gameOverText) {
+      sCtx.fillStyle = "#04101f";
+      sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      // 食物（金色能量球）
+      sCtx.fillStyle = "#f4c430";
+      sCtx.beginPath();
+      sCtx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL * 0.36, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // 蛇身
+      snake.forEach((seg, i) => {
+        sCtx.fillStyle = i === 0 ? "#38bdf8" : "#0284c7";
+        sCtx.fillRect(seg.x * CELL + 2, seg.y * CELL + 2, CELL - 4, CELL - 4);
+      });
+
+      if (gameOverText) {
+        sCtx.fillStyle = "rgba(4, 16, 31, 0.78)";
+        sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+        sCtx.fillStyle = "#eef6ff";
+        sCtx.font = "bold 20px 'Noto Sans SC', sans-serif";
+        sCtx.textAlign = "center";
+        sCtx.fillText(gameOverText, snakeCanvas.width / 2, snakeCanvas.height / 2 - 6);
+        sCtx.fillStyle = "#93b0cb";
+        sCtx.font = "14px 'Noto Sans SC', sans-serif";
+        sCtx.fillText("点击「开始 / 重开」再来一局", snakeCanvas.width / 2, snakeCanvas.height / 2 + 22);
+      }
+    }
+
+    function setSnakeDir(dx, dy) {
+      if (!snakeAlive) return;
+      if (dx === -snakeDir.x && dy === -snakeDir.y) return;
+      nextDir = { x: dx, y: dy };
+    }
+
+    function startSnake() {
+      clearInterval(snakeLoop);
+      snake = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
+      snakeDir = { x: 1, y: 0 };
+      nextDir = { x: 1, y: 0 };
+      snakeScore = 0;
+      snakeAlive = true;
+      document.getElementById("snakeScore").textContent = 0;
+      spawnFood();
+      drawSnake();
+
+      snakeLoop = setInterval(() => {
+        snakeDir = nextDir;
+        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+        const hitWall = head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID;
+        const hitSelf = snake.some((s) => s.x === head.x && s.y === head.y);
+        if (hitWall || hitSelf) {
+          clearInterval(snakeLoop);
+          snakeAlive = false;
+          drawSnake(`游戏结束 · 得分 ${snakeScore}`);
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          snakeScore += 10;
+          document.getElementById("snakeScore").textContent = snakeScore;
+          if (snakeScore > snakeBest) {
+            snakeBest = snakeScore;
+            document.getElementById("snakeBest").textContent = snakeBest;
+          }
+          spawnFood();
+        } else {
+          snake.pop();
+        }
+        drawSnake();
+      }, 135);
+    }
+
+    drawSnake("准备就绪 · 点击开始");
+
+    /* ================= 游戏 4：俄罗斯方块 ================= */
+    const tetrisCanvas = document.getElementById("tetrisCanvas");
+    const tCtx = tetrisCanvas.getContext("2d");
+    const T_COLS = 10, T_ROWS = 20, T_SIZE = 22;
+    const T_SHAPES = [
+      { shape: [[1, 1, 1, 1]], color: "#38bdf8" },                 // I
+      { shape: [[1, 1], [1, 1]], color: "#f4c430" },               // O
+      { shape: [[0, 1, 0], [1, 1, 1]], color: "#a78bfa" },         // T
+      { shape: [[0, 1, 1], [1, 1, 0]], color: "#10b981" },         // S
+      { shape: [[1, 1, 0], [0, 1, 1]], color: "#f43f5e" },         // Z
+      { shape: [[1, 0, 0], [1, 1, 1]], color: "#3b82f6" },         // J
+      { shape: [[0, 0, 1], [1, 1, 1]], color: "#f97316" }          // L
+    ];
+    let tBoard = [], tPiece = null, tRunning = false, tPaused = false;
+    let tScore = 0, tLines = 0, tBest = 0, tDropTimer = null;
+
+    function createTetrisBoard() {
+      return Array.from({ length: T_ROWS }, () => Array(T_COLS).fill(null));
+    }
+
+    function tCollide(matrix, ox, oy) {
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (!matrix[r][c]) continue;
+          const nx = ox + c, ny = oy + r;
+          if (nx < 0 || nx >= T_COLS || ny >= T_ROWS) return true;
+          if (ny >= 0 && tBoard[ny][nx]) return true;
+        }
+      }
+      return false;
+    }
+
+    function spawnTetrisPiece() {
+      const pick = T_SHAPES[Math.floor(Math.random() * T_SHAPES.length)];
+      const matrix = pick.shape.map((row) => [...row]);
+      tPiece = {
+        matrix,
+        color: pick.color,
+        x: Math.floor((T_COLS - matrix[0].length) / 2),
+        y: 0
+      };
+      if (tCollide(tPiece.matrix, tPiece.x, tPiece.y)) {
+        tRunning = false;
+        clearInterval(tDropTimer);
+        drawTetris(`游戏结束 · 得分 ${tScore}`);
+      }
+    }
+
+    function tMergeAndClear() {
+      tPiece.matrix.forEach((row, r) => {
+        row.forEach((v, c) => {
+          if (v && tPiece.y + r >= 0) {
+            tBoard[tPiece.y + r][tPiece.x + c] = tPiece.color;
+          }
+        });
+      });
+
+      let cleared = 0;
+      for (let r = T_ROWS - 1; r >= 0; r--) {
+        if (tBoard[r].every((cell) => cell !== null)) {
+          tBoard.splice(r, 1);
+          tBoard.unshift(Array(T_COLS).fill(null));
+          cleared++;
+          r++;
+        }
+      }
+      if (cleared > 0) {
+        const pts = [0, 100, 300, 500, 800][cleared] || cleared * 200;
+        tScore += pts;
+        tLines += cleared;
+        if (tScore > tBest) tBest = tScore;
+        document.getElementById("tetrisScore").textContent = tScore;
+        document.getElementById("tetrisLines").textContent = tLines;
+        document.getElementById("tetrisBest").textContent = tBest;
+        resetTetrisInterval();
+      }
+      spawnTetrisPiece();
+    }
+
+    function resetTetrisInterval() {
+      clearInterval(tDropTimer);
+      const speed = Math.max(130, 560 - Math.floor(tLines / 5) * 45);
+      tDropTimer = setInterval(() => {
+        if (!tRunning || tPaused) return;
+        tetrisSoftDrop();
+      }, speed);
+    }
+
+    function drawTetris(overlayMsg) {
+      tCtx.fillStyle = "#04101f";
+      tCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
+
+      // 微弱网格线
+      tCtx.strokeStyle = "rgba(148, 210, 255, 0.06)";
+      tCtx.lineWidth = 1;
+      for (let x = 0; x <= T_COLS; x++) {
+        tCtx.beginPath();
+        tCtx.moveTo(x * T_SIZE, 0);
+        tCtx.lineTo(x * T_SIZE, tetrisCanvas.height);
+        tCtx.stroke();
+      }
+      for (let y = 0; y <= T_ROWS; y++) {
+        tCtx.beginPath();
+        tCtx.moveTo(0, y * T_SIZE);
+        tCtx.lineTo(tetrisCanvas.width, y * T_SIZE);
+        tCtx.stroke();
+      }
+
+      // 已固定方块
+      for (let r = 0; r < T_ROWS; r++) {
+        for (let c = 0; c < T_COLS; c++) {
+          if (tBoard[r] && tBoard[r][c]) {
+            tCtx.fillStyle = tBoard[r][c];
+            tCtx.fillRect(c * T_SIZE + 1, r * T_SIZE + 1, T_SIZE - 2, T_SIZE - 2);
+          }
+        }
+      }
+
+      // 落点虚影 & 当前方块
+      if (tPiece && tRunning) {
+        let ghostY = tPiece.y;
+        while (!tCollide(tPiece.matrix, tPiece.x, ghostY + 1)) ghostY++;
+        tCtx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        tCtx.lineWidth = 1.5;
+        tPiece.matrix.forEach((row, r) => {
+          row.forEach((v, c) => {
+            if (v) {
+              tCtx.strokeRect((tPiece.x + c) * T_SIZE + 2, (ghostY + r) * T_SIZE + 2, T_SIZE - 4, T_SIZE - 4);
+            }
+          });
+        });
+
+        tCtx.fillStyle = tPiece.color;
+        tPiece.matrix.forEach((row, r) => {
+          row.forEach((v, c) => {
+            if (v) {
+              tCtx.fillRect((tPiece.x + c) * T_SIZE + 1, (tPiece.y + r) * T_SIZE + 1, T_SIZE - 2, T_SIZE - 2);
+            }
+          });
+        });
+      }
+
+      if (overlayMsg) {
+        tCtx.fillStyle = "rgba(4, 16, 31, 0.78)";
+        tCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
+        tCtx.fillStyle = "#eef6ff";
+        tCtx.font = "bold 17px 'Noto Sans SC', sans-serif";
+        tCtx.textAlign = "center";
+        tCtx.fillText(overlayMsg, tetrisCanvas.width / 2, tetrisCanvas.height / 2 - 6);
+        tCtx.fillStyle = "#93b0cb";
+        tCtx.font = "13px 'Noto Sans SC', sans-serif";
+        tCtx.fillText("点击「开始 / 重开」继续", tetrisCanvas.width / 2, tetrisCanvas.height / 2 + 20);
+      }
+    }
+
+    function startTetris() {
+      tBoard = createTetrisBoard();
+      tScore = 0;
+      tLines = 0;
+      tPaused = false;
+      tRunning = true;
+      document.getElementById("tetrisScore").textContent = 0;
+      document.getElementById("tetrisLines").textContent = 0;
+      document.getElementById("tetrisPauseBtn").textContent = "暂停";
+      spawnTetrisPiece();
+      resetTetrisInterval();
+      drawTetris();
+    }
+
+    function toggleTetrisPause() {
+      if (!tRunning) return;
+      tPaused = !tPaused;
+      document.getElementById("tetrisPauseBtn").textContent = tPaused ? "继续" : "暂停";
+      drawTetris(tPaused ? "已暂停" : "");
+    }
+
+    function tetrisMove(dx) {
+      if (!tRunning || tPaused || !tPiece) return;
+      if (!tCollide(tPiece.matrix, tPiece.x + dx, tPiece.y)) {
+        tPiece.x += dx;
+        drawTetris();
+      }
+    }
+
+    function tetrisRotate() {
+      if (!tRunning || tPaused || !tPiece) return;
+      const rotated = tPiece.matrix[0].map((_, c) => tPiece.matrix.map((row) => row[c]).reverse());
+      const kicks = [0, -1, 1, -2, 2];
+      for (const kick of kicks) {
+        if (!tCollide(rotated, tPiece.x + kick, tPiece.y)) {
+          tPiece.matrix = rotated;
+          tPiece.x += kick;
+          drawTetris();
+          return;
+        }
+      }
+    }
+
+    function tetrisSoftDrop() {
+      if (!tRunning || tPaused || !tPiece) return;
+      if (!tCollide(tPiece.matrix, tPiece.x, tPiece.y + 1)) {
+        tPiece.y++;
+      } else {
+        tMergeAndClear();
+      }
+      if (tRunning) drawTetris();
+    }
+
+    function tetrisHardDrop() {
+      if (!tRunning || tPaused || !tPiece) return;
+      while (!tCollide(tPiece.matrix, tPiece.x, tPiece.y + 1)) {
+        tPiece.y++;
+      }
+      tMergeAndClear();
+      if (tRunning) drawTetris();
+    }
+
+    tBoard = createTetrisBoard();
+    drawTetris("准备就绪 · 点击开始");
+
+    /* ================= 游戏 5：谷歌小恐龙 ================= */
+    const dinoCanvas = document.getElementById("dinoCanvas");
+    const dCtx = dinoCanvas.getContext("2d");
+    const D_GROUND = 152;
+    let dino = { x: 58, y: D_GROUND - 36, w: 30, h: 36, vy: 0, jumping: false, legFrame: 0 };
+    let dObstacles = [], dClouds = [], dRunning = false, dGameOver = false;
+    let dSpeed = 5.4, dScore = 0, dBest = 0, dSpawnCooldown = 0, dFrame = 0, dRaf = null;
+
+    function formatDinoNum(n) {
+      return String(Math.floor(n)).padStart(5, "0");
+    }
+
+    function drawPixelDino(x, y, dead, legToggle) {
+      dCtx.fillStyle = dead ? "#f43f5e" : "#38bdf8";
+      // 头
+      dCtx.fillRect(x + 12, y, 18, 14);
+      dCtx.fillRect(x + 26, y + 4, 4, 6);
+      // 眼睛
+      dCtx.fillStyle = "#04101f";
+      dCtx.fillRect(x + 18, y + 3, 3, 3);
+      // 身体与尾巴
+      dCtx.fillStyle = dead ? "#f43f5e" : "#38bdf8";
+      dCtx.fillRect(x + 6, y + 12, 18, 14);
+      dCtx.fillRect(x, y + 14, 7, 8);
+      // 小手
+      dCtx.fillRect(x + 22, y + 16, 6, 3);
+      // 双腿交替动画
+      if (dino.jumping || dead) {
+        dCtx.fillRect(x + 9, y + 26, 4, 10);
+        dCtx.fillRect(x + 17, y + 26, 4, 10);
+      } else if (legToggle) {
+        dCtx.fillRect(x + 9, y + 26, 4, 10);
+        dCtx.fillRect(x + 17, y + 26, 4, 5);
+      } else {
+        dCtx.fillRect(x + 9, y + 26, 4, 5);
+        dCtx.fillRect(x + 17, y + 26, 4, 10);
+      }
+    }
+
+    function drawDinoScene(overlayMsg) {
+      dCtx.fillStyle = "#04101f";
+      dCtx.fillRect(0, 0, dinoCanvas.width, dinoCanvas.height);
+
+      // 远景云朵
+      dCtx.fillStyle = "rgba(186, 230, 253, 0.16)";
+      dClouds.forEach((c) => {
+        dCtx.fillRect(c.x, c.y, c.w, 8);
+        dCtx.fillRect(c.x + 8, c.y - 5, c.w - 16, 6);
+      });
+
+      // 地平线与地面颗粒
+      dCtx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      dCtx.lineWidth = 2;
+      dCtx.beginPath();
+      dCtx.moveTo(0, D_GROUND);
+      dCtx.lineTo(dinoCanvas.width, D_GROUND);
+      dCtx.stroke();
+
+      dCtx.fillStyle = "rgba(148, 210, 255, 0.25)";
+      for (let i = 0; i < 16; i++) {
+        const gx = ((i * 42 - (dFrame * dSpeed) % 42) + dinoCanvas.width) % dinoCanvas.width;
+        dCtx.fillRect(gx, D_GROUND + 6 + (i % 3) * 4, 8, 2);
+      }
+
+      // 障碍物（仙人掌 / 翼龙）
+      dObstacles.forEach((ob) => {
+        if (ob.type === "cactus") {
+          dCtx.fillStyle = "#10b981";
+          dCtx.fillRect(ob.x + 4, ob.y, ob.w - 8, ob.h);
+          dCtx.fillRect(ob.x, ob.y + 8, 5, 10);
+          dCtx.fillRect(ob.x + ob.w - 5, ob.y + 12, 5, 10);
+        } else {
+          // 飞行翼龙
+          dCtx.fillStyle = "#f4c430";
+          const wingUp = Math.floor(dFrame / 8) % 2 === 0;
+          dCtx.fillRect(ob.x + 4, ob.y + 6, 22, 7);
+          dCtx.fillRect(ob.x, ob.y + 8, 6, 4);
+          dCtx.fillRect(ob.x + 10, wingUp ? ob.y : ob.y + 12, 10, 6);
+        }
+      });
+
+      // 小恐龙
+      drawPixelDino(dino.x, dino.y, dGameOver, Math.floor(dFrame / 6) % 2 === 0);
+
+      if (overlayMsg) {
+        dCtx.fillStyle = "rgba(4, 16, 31, 0.72)";
+        dCtx.fillRect(0, 0, dinoCanvas.width, dinoCanvas.height);
+        dCtx.fillStyle = "#eef6ff";
+        dCtx.font = "bold 18px 'Noto Sans SC', sans-serif";
+        dCtx.textAlign = "center";
+        dCtx.fillText(overlayMsg, dinoCanvas.width / 2, dinoCanvas.height / 2 - 4);
+        dCtx.fillStyle = "#93b0cb";
+        dCtx.font = "13px 'Noto Sans SC', sans-serif";
+        dCtx.fillText("按空格 / ↑ 或点击画面跳跃", dinoCanvas.width / 2, dinoCanvas.height / 2 + 22);
+      }
+    }
+
+    function dinoLoop() {
+      if (!dRunning) return;
+      dFrame++;
+      dScore += 0.22;
+      dSpeed = Math.min(11.5, 5.4 + dScore * 0.004);
+      document.getElementById("dinoScore").textContent = formatDinoNum(dScore);
+
+      // 小恐龙跳跃物理
+      if (dino.jumping) {
+        dino.y += dino.vy;
+        dino.vy += 0.72;
+        if (dino.y >= D_GROUND - dino.h) {
+          dino.y = D_GROUND - dino.h;
+          dino.vy = 0;
+          dino.jumping = false;
+        }
+      }
+
+      // 云朵移动
+      dClouds.forEach((c) => {
+        c.x -= 0.9;
+        if (c.x + c.w < 0) {
+          c.x = dinoCanvas.width + Math.random() * 60;
+          c.y = 24 + Math.random() * 52;
+        }
+      });
+
+      // 生成障碍物
+      dSpawnCooldown--;
+      if (dSpawnCooldown <= 0) {
+        const allowBird = dScore > 180 && Math.random() < 0.28;
+        if (allowBird) {
+          const birdY = Math.random() < 0.5 ? D_GROUND - 52 : D_GROUND - 28;
+          dObstacles.push({ type: "bird", x: dinoCanvas.width + 10, y: birdY, w: 30, h: 18 });
+        } else {
+          const tall = Math.random() < 0.5;
+          const h = tall ? 38 : 28;
+          const w = tall ? 20 : 18;
+          dObstacles.push({ type: "cactus", x: dinoCanvas.width + 10, y: D_GROUND - h, w, h });
+        }
+        dSpawnCooldown = Math.max(36, Math.floor(82 - dSpeed * 3.5 + Math.random() * 34));
+      }
+
+      // 移动障碍物并做碰撞检测（略收紧碰撞盒提升手感）
+      for (let i = dObstacles.length - 1; i >= 0; i--) {
+        const ob = dObstacles[i];
+        ob.x -= dSpeed;
+        if (ob.x + ob.w < -10) {
+          dObstacles.splice(i, 1);
+          continue;
+        }
+        const hitX = dino.x + 6 < ob.x + ob.w - 4 && dino.x + dino.w - 6 > ob.x + 4;
+        const hitY = dino.y + 4 < ob.y + ob.h - 3 && dino.y + dino.h - 3 > ob.y + 3;
+        if (hitX && hitY) {
+          dRunning = false;
+          dGameOver = true;
+          if (dScore > dBest) {
+            dBest = dScore;
+            document.getElementById("dinoBest").textContent = formatDinoNum(dBest);
+          }
+          drawDinoScene(`GAME OVER · 跑了 ${Math.floor(dScore)} 米`);
+          return;
+        }
+      }
+
+      drawDinoScene();
+      dRaf = requestAnimationFrame(dinoLoop);
+    }
+
+    function startDino() {
+      cancelAnimationFrame(dRaf);
+      dino = { x: 58, y: D_GROUND - 36, w: 30, h: 36, vy: 0, jumping: false, legFrame: 0 };
+      dObstacles = [];
+      dClouds = [
+        { x: 140, y: 36, w: 46 },
+        { x: 360, y: 54, w: 54 },
+        { x: 500, y: 28, w: 40 }
+      ];
+      dSpeed = 5.4;
+      dScore = 0;
+      dSpawnCooldown = 45;
+      dFrame = 0;
+      dGameOver = false;
+      dRunning = true;
+      document.getElementById("dinoScore").textContent = "00000";
+      dRaf = requestAnimationFrame(dinoLoop);
+    }
+
+    function handleDinoAction() {
+      if (!dRunning) {
+        startDino();
+        return;
+      }
+      if (!dino.jumping) {
+        dino.jumping = true;
+        dino.vy = -12.4;
+      }
+    }
+
+    drawDinoScene("🦖 谷歌小恐龙 · 准备起跑");
+
+    // 统一键盘监听（仅在对应小游戏进行时拦截方向键与空格，避免误触滚动）
+    window.addEventListener("keydown", (e) => {
+      const keyMap = {
+        ArrowUp: "U", KeyW: "U",
+        ArrowDown: "D", KeyS: "D",
+        ArrowLeft: "L", KeyA: "L",
+        ArrowRight: "R", KeyD: "R"
+      };
+      const dir = keyMap[e.code];
+
+      if (activeGame === "stratagem" && stratRunning && dir) {
+        e.preventDefault();
+        handleStratInput(dir);
+      } else if (activeGame === "snake" && snakeAlive && dir) {
+        e.preventDefault();
+        if (dir === "U") setSnakeDir(0, -1);
+        if (dir === "D") setSnakeDir(0, 1);
+        if (dir === "L") setSnakeDir(-1, 0);
+        if (dir === "R") setSnakeDir(1, 0);
+      } else if (activeGame === "tetris" && tRunning && !tPaused) {
+        if (dir === "L") { e.preventDefault(); tetrisMove(-1); }
+        else if (dir === "R") { e.preventDefault(); tetrisMove(1); }
+        else if (dir === "U") { e.preventDefault(); tetrisRotate(); }
+        else if (dir === "D") { e.preventDefault(); tetrisSoftDrop(); }
+        else if (e.code === "Space") { e.preventDefault(); tetrisHardDrop(); }
+      } else if (activeGame === "dino" && (e.code === "Space" || dir === "U")) {
+        e.preventDefault();
+        handleDinoAction();
+      }
+    });
+
+    /* ================= 扩展接口：Mod 与自制小游戏即插即用 =================
+       以后做出新 Mod 或小游戏，只需：
+       1. 把文件放进 public/mods/ 或 public/games/，在 public/plugins.js 里调用：
+          StellarisHub.registerMod({
+            title: "🪖 绝地潜兵自定义装甲 v1.0",
+            type: "绝地潜兵 Mod",
+            desc: "自定义涂装与语音替换包",
+            url: "/mods/my-mod.zip",
+            actionText: "下载 Mod"
+          });
+       2. 接入新小游戏（支持独立 HTML5 网页 iframe 或自定义 JS 挂载）：
+          StellarisHub.registerIframeGame({
+            id: "my-game",
+            label: "🎮 我的新游戏",
+            url: "/games/my-game/index.html",
+            height: 460
+          });
+          // 或者：
+          StellarisHub.registerGame({
+            id: "custom-js-game",
+            label: "✨ 自定义小游戏",
+            mount(container) { container.innerHTML = "..."; }
+          });
+    ========================================================================= */
+    const STELLARIS_MODS = [
+      {
+        title: "✨ 原神·荧 中文潜兵完整语音包 v1.0",
+        type: "绝地潜兵 2 Mod · 中配 1 · 26.2 MB",
+        desc: "整合包内含：中配 1 潜兵全部 785 条中文语音（patch_0）+ 全 27 类 644 条动作发力/Alt飞扑/喘息/受击/惨叫音效补丁（patch_1）。纯音频资源替换无 Lua，直接拖入 HD2 Arsenal / Mod Manager 部署即可。",
+        audioPreview: "./mods/lumine_hd2_preview.mp3",
+        audioLabel: "🎧 语音 + 飞扑音效试听（6.7s）",
+        url: "https://github.com/abcdefghijklmn79/abcdefghijklmn79.github.io/releases/download/v1.0-lumine-hd2/Lumine_CN_Voice1_Complete_HD2.zip",
+        actionText: "⬇️ 下载完整整合包 (26.2 MB)"
+      },
+      {
+        title: "🕹️ 自制小游戏槽位 #2",
+        type: "待发布 · 游戏接口",
+        desc: "已预留 /games/ 托管路径与 StellarisHub.registerGame() 接口，支持一键嵌入 HTML5 小游戏标签页。",
+        url: "",
+        actionText: "接口就绪"
+      }
+    ];
+
+    function escapeHubText(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderModWorks() {
+      const grid = document.getElementById("modWorksGrid");
+      if (!grid) return;
+      grid.innerHTML = STELLARIS_MODS.map((m) => {
+        const hasLink = m.url && m.url.trim().length > 0;
+        const audioHtml = m.audioPreview
+          ? `<div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(4,16,31,0.55);border:1px solid rgba(56,189,248,0.22);"><div style="font-size:0.75rem;color:#7dd3fc;margin-bottom:6px;">${escapeHubText(m.audioLabel || "🎧 音效试听")}</div><audio controls preload="none" src="${escapeHubText(m.audioPreview)}" style="width:100%;height:32px;"></audio></div>`
+          : "";
+        const btnHtml = hasLink
+          ? `<a class="pv-link-btn" href="${escapeHubText(m.url)}" target="_blank" rel="noopener noreferrer" download style="margin-top:10px;padding:7px 14px;font-size:0.84rem;background:rgba(14,165,233,0.22);border-color:rgba(56,189,248,0.45);color:#e0f2fe;">${escapeHubText(m.actionText || "立即体验 / 下载")}</a>`
+          : `<span style="display:inline-block;margin-top:10px;font-size:0.78rem;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.06);color:#93b0cb;">${escapeHubText(m.actionText || "预留槽位")}</span>`;
+        return `
+          <div class="pv-mini" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:0.74rem;color:#38bdf8;margin-bottom:4px;font-weight:600;">${escapeHubText(m.type || "原创作品")}</div>
+              <h3>${escapeHubText(m.title)}</h3>
+              <p>${escapeHubText(m.desc)}</p>
+              ${audioHtml}
+            </div>
+            <div>${btnHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.StellarisHub = {
+      mods: STELLARIS_MODS,
+      registerMod(modItem) {
+        if (!modItem || !modItem.title) return;
+        // 若当前仅有默认占位槽位，首次注册真实作品时自动清空占位
+        if (STELLARIS_MODS.length === 2 && !STELLARIS_MODS[0].url && !STELLARIS_MODS[1].url) {
+          STELLARIS_MODS.length = 0;
+        }
+        STELLARIS_MODS.push(modItem);
+        renderModWorks();
+      },
+      registerGame({ id, label, mount }) {
+        if (!id || !label || typeof mount !== "function") return;
+        const tabs = document.querySelector(".game-tabs");
+        const section = tabs && tabs.parentElement;
+        if (!tabs || !section || document.getElementById("pane-" + id)) return;
+
+        const btn = document.createElement("button");
+        btn.className = "game-tab";
+        btn.type = "button";
+        btn.textContent = label;
+        btn.addEventListener("click", () => switchGame(id, btn));
+        tabs.appendChild(btn);
+
+        const pane = document.createElement("div");
+        pane.className = "game-pane";
+        pane.id = "pane-" + id;
+        section.appendChild(pane);
+        mount(pane);
+      },
+      registerIframeGame({ id, label, url, height = 460 }) {
+        if (!id || !label || !url) return;
+        this.registerGame({
+          id,
+          label,
+          mount(container) {
+            container.innerHTML = `<iframe src="${escapeHubText(url)}" style="width:100%;height:${Number(height) || 460}px;border:1px solid rgba(56,189,248,0.28);border-radius:14px;background:#04101f;" loading="lazy" allowfullscreen></iframe>`;
+          }
+        });
+      }
+    };
+
+    renderModWorks();
   </script>
+  <!-- 可选外部扩展脚本入口：以后在 public/plugins.js 注册新 Mod 或新小游戏即可自动加载 -->
+  <script src="./plugins.js" defer></script>
 </body>
 </html>
